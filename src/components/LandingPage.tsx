@@ -64,15 +64,28 @@ export function Hero({ onOpenDiagnosis }: { onOpenDiagnosis: () => void }) {
                 {APP_CONTENT.hero.cta}
                 <ChevronRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </button>
-              <button 
+              <motion.button 
                 onClick={() => {
                   const element = document.getElementById('planes');
                   element?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="rounded-full border-2 border-slate-200 px-8 py-4 text-lg font-bold text-slate-700 transition-all hover:border-brand-navy hover:text-brand-navy"
+                animate={{ 
+                  scale: [1, 1.05, 1],
+                  boxShadow: [
+                    "0 0 0 0px rgba(234, 179, 8, 0)",
+                    "0 0 0 10px rgba(234, 179, 8, 0.2)",
+                    "0 0 0 0px rgba(234, 179, 8, 0)"
+                  ]
+                }}
+                transition={{ 
+                  duration: 2, 
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+                className="rounded-full bg-brand-gold px-8 py-4 text-lg font-bold text-brand-navy shadow-lg shadow-brand-gold/20 transition-all hover:bg-brand-gold/80 hover:scale-105 active:scale-95"
               >
                 {APP_CONTENT.hero.secondaryCta}
-              </button>
+              </motion.button>
               <button 
                 onClick={() => {
                   const element = document.getElementById('configuracion-inicial');
@@ -568,7 +581,7 @@ export function Audience() {
 }
 
 // --- Pricing ---
-export function Pricing({ onSelectPackage }: { onSelectPackage: (id: number) => void }) {
+export function Pricing({ onSelectPackage, onOpenDemo }: { onSelectPackage: (id: number) => void, onOpenDemo: (type: string, title: string) => void }) {
   const [expandedId, setExpandedId] = useState<number | null>(null);
 
   const colorMap: Record<string, string> = {
@@ -587,6 +600,15 @@ export function Pricing({ onSelectPackage }: { onSelectPackage: (id: number) => 
             Planes de Servicio CONTA App Pro
           </h2>
           <p className="mt-6 text-lg text-slate-600">Cada nivel incluye: Tecnología Inteligente + Capacitación + Acompañamiento</p>
+          <div className="mt-8">
+            <button 
+              onClick={() => onOpenDemo('comparativa', 'Comparativa de Planes Pro')}
+              className="inline-flex items-center gap-2 rounded-full bg-brand-gold/10 px-6 py-3 text-sm font-bold text-brand-gold transition-all hover:bg-brand-gold/20"
+            >
+              <Sparkles className="h-4 w-4" />
+              Ver Comparativa Interactiva
+            </button>
+          </div>
         </div>
         
         <div className="mt-16 space-y-6">
@@ -1327,7 +1349,7 @@ export default function LandingPage({ onLoginClick, onSelectPackage }: { onLogin
       <ExclusiveFeatures />
       <Audience />
       <NextSteps onOpenDiagnosis={() => setIsDiagnosisOpen(true)} onSelectPackage={onSelectPackage} />
-      <Pricing onSelectPackage={onSelectPackage} />
+      <Pricing onSelectPackage={onSelectPackage} onOpenDemo={openDemo} />
       <AIChat />
       <Promise />
       <Footer />

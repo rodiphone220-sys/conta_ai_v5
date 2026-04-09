@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { X, FileText, CheckCircle2, Download, Send, Plus, Trash2, Search, FileSpreadsheet, Users, Truck, TrendingUp, BarChart3, Wallet, Sparkles } from "lucide-react";
+import { X, FileText, CheckCircle2, Download, Send, Plus, Trash2, Search, FileSpreadsheet, Users, Truck, TrendingUp, BarChart3, Wallet, Sparkles, Zap, MessageSquare, ShieldCheck, CloudDownload, RefreshCw } from "lucide-react";
+import { APP_CONTENT } from "../constants";
 
 interface DemoModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ export function DemoModal({ isOpen, onClose, type, title }: DemoModalProps) {
   const [step, setStep] = useState(1);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState(1);
 
   // Reset state when modal opens/closes
   useEffect(() => {
@@ -180,32 +182,50 @@ export function DemoModal({ isOpen, onClose, type, title }: DemoModalProps) {
       case 'xml':
         return (
           <div className="space-y-6">
-            <div className="rounded-2xl bg-slate-900 p-6 text-brand-green font-mono text-[10px] overflow-hidden relative">
-              <div className="absolute top-0 right-0 p-2 opacity-20"><Download size={40} /></div>
-              <p className="mb-2 text-white/40 border-b border-white/10 pb-2">Sincronizando con WebService SAT...</p>
-              <p>&lt;cfdi:Comprobante Version="4.0" Serie="A" Folio="123" ...&gt;</p>
-              <p className="ml-4">&lt;cfdi:Emisor Rfc="ABC123456789" Nombre="CONTA APP PRO" .../&gt;</p>
-              <p className="ml-4">&lt;cfdi:Receptor Rfc="XYZ987654321" Nombre="CLIENTE DEMO" .../&gt;</p>
-              <p className="ml-4">&lt;cfdi:Conceptos&gt; ... &lt;/cfdi:Conceptos&gt;</p>
-              <p className="ml-4">&lt;tfd:TimbreFiscalDigital UUID="550e8400-e29b-41d4-a716-446655440000" .../&gt;</p>
-              <p>&lt;/cfdi:Comprobante&gt;</p>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-xl bg-slate-50 p-4 border border-slate-100 text-center">
-                <p className="text-[10px] font-bold text-slate-400 uppercase">Facturas Hoy</p>
-                <p className="text-xl font-bold text-brand-navy">12</p>
+            <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="h-12 w-12 rounded-2xl bg-brand-navy text-brand-gold flex items-center justify-center">
+                  <CloudDownload size={24} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-brand-navy">Descarga de XML SAT</h4>
+                  <p className="text-xs text-slate-500">Sincronización automática con APIs del SAT</p>
+                </div>
               </div>
-              <div className="rounded-xl bg-slate-50 p-4 border border-slate-100 text-center">
-                <p className="text-[10px] font-bold text-slate-400 uppercase">Monto Total</p>
-                <p className="text-xl font-bold text-brand-navy">$142,500</p>
+              
+              <div className="space-y-4">
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Nuestra plataforma automatiza este proceso conectándose directamente con las APIs del SAT y sistemas bancarios para ofrecerte control total en segundos.
+                </p>
+                
+                <div className="rounded-2xl bg-slate-900 p-4 font-mono text-[10px] text-brand-green overflow-hidden relative">
+                  <div className="absolute top-0 right-0 p-2 opacity-20"><Download size={24} /></div>
+                  <p className="mb-2 text-white/40 border-b border-white/10 pb-2">WebService SAT Connection...</p>
+                  <p>&lt;cfdi:Comprobante Version="4.0" ...&gt;</p>
+                  <p className="ml-2">&lt;cfdi:Emisor Rfc="ABC123456789" .../&gt;</p>
+                  <p className="ml-2">&lt;tfd:TimbreFiscalDigital UUID="..."/&gt;</p>
+                  <p>&lt;/cfdi:Comprobante&gt;</p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="p-3 bg-white rounded-xl border border-slate-200 text-center">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase">XMLs Hoy</p>
+                    <p className="text-lg font-bold text-brand-navy">24</p>
+                  </div>
+                  <div className="p-3 bg-white rounded-xl border border-slate-200 text-center">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase">Estatus</p>
+                    <p className="text-lg font-bold text-brand-green">Al día</p>
+                  </div>
+                </div>
               </div>
             </div>
+            
             <button 
               onClick={handleProcess}
               className="w-full rounded-2xl bg-brand-navy py-4 text-lg font-bold text-white shadow-xl transition-all hover:bg-slate-800 active:scale-95 flex items-center justify-center gap-2"
             >
-              <Download size={20} className="text-brand-gold" />
-              Sincronizar Bóveda XML
+              <RefreshCw size={20} className={isProcessing ? 'animate-spin' : ''} />
+              {isProcessing ? 'Sincronizando...' : 'Probar Sincronización Real'}
             </button>
           </div>
         );
@@ -328,6 +348,77 @@ export function DemoModal({ isOpen, onClose, type, title }: DemoModalProps) {
           </div>
         );
 
+      case 'comparativa':
+        return (
+          <div className="space-y-6">
+            <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+              {APP_CONTENT.packages.map((pkg) => (
+                <button
+                  key={pkg.id}
+                  onClick={() => setSelectedPlan(pkg.id)}
+                  className={`shrink-0 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
+                    selectedPlan === pkg.id 
+                      ? 'bg-brand-navy text-white shadow-lg' 
+                      : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                  }`}
+                >
+                  Plan {pkg.id}
+                </button>
+              ))}
+            </div>
+            
+            <div className="rounded-2xl bg-slate-50 p-6 border border-slate-100 min-h-[300px]">
+              <div className="flex items-center justify-between mb-6">
+                <h4 className="text-xl font-bold text-brand-navy">
+                  {APP_CONTENT.packages.find(p => p.id === selectedPlan)?.name}
+                </h4>
+                <div className="text-right">
+                  <p className="text-[10px] font-bold text-slate-400 uppercase">Inversión</p>
+                  <p className="text-lg font-bold text-brand-green">${APP_CONTENT.packages.find(p => p.id === selectedPlan)?.price}/mes</p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <p className="text-sm text-slate-600 italic">"{APP_CONTENT.packages.find(p => p.id === selectedPlan)?.objective}"</p>
+                
+                <div className="grid gap-3">
+                  {APP_CONTENT.packages.find(p => p.id === selectedPlan)?.includes.map((feat, i) => (
+                    <motion.div 
+                      key={i}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.05 }}
+                      className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 shadow-sm"
+                    >
+                      <div className="h-2 w-2 rounded-full bg-brand-green" />
+                      <span className="text-xs font-medium text-brand-navy">{feat}</span>
+                    </motion.div>
+                  ))}
+                </div>
+
+                {selectedPlan < 5 && (
+                  <div className="mt-6 p-4 bg-brand-gold/10 rounded-xl border border-brand-gold/20">
+                    <p className="text-[10px] font-bold text-brand-gold uppercase mb-2">Próximo Nivel Desbloquea:</p>
+                    <p className="text-xs text-brand-navy font-bold">
+                      {APP_CONTENT.packages.find(p => p.id === selectedPlan + 1)?.includes[0]}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <button 
+              onClick={() => {
+                onClose();
+                document.getElementById('planes')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="w-full rounded-2xl bg-brand-navy py-4 text-lg font-bold text-white shadow-xl transition-all hover:bg-slate-800"
+            >
+              Seleccionar este Plan
+            </button>
+          </div>
+        );
+
       default:
         return (
           <div className="space-y-6">
@@ -374,7 +465,7 @@ export function DemoModal({ isOpen, onClose, type, title }: DemoModalProps) {
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="relative w-full max-w-2xl overflow-hidden rounded-[2.5rem] bg-white shadow-2xl"
+            className="relative w-full max-w-2xl overflow-hidden rounded-[2.5rem] bg-white shadow-2xl max-h-[calc(100vh-2rem)] flex flex-col"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-100 px-8 py-6">
@@ -396,7 +487,7 @@ export function DemoModal({ isOpen, onClose, type, title }: DemoModalProps) {
             </div>
 
             {/* Content */}
-            <div className="p-8">
+            <div className="p-8 overflow-y-auto flex-1">
               {renderContent()}
             </div>
 
@@ -413,19 +504,3 @@ export function DemoModal({ isOpen, onClose, type, title }: DemoModalProps) {
   );
 }
 
-// Re-using icons for the switch
-const Zap = ({ size, className }: { size: number, className?: string }) => (
-  <svg 
-    width={size} 
-    height={size} 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
-    className={className}
-  >
-    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-  </svg>
-);

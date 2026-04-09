@@ -209,134 +209,132 @@ export const APP_CONTENT = {
   packages: [
     {
       id: 1,
-      name: "INICIO CONTROLADO",
+      name: "ESENCIAL PROFESIONAL",
       price: "499",
       period: "mes",
       color: "green",
-      target: "Ideal para emprendedores y negocios nuevos",
-      objective: "Orden financiero desde el primer día.",
+      target: "Ideal para emprendedores y pequeños negocios",
+      objective: "Facturación, Timbrado y Gestión Fiscal desde el día 1.",
       includes: [
-        "Descarga automática de facturas SAT (XML)",
-        "Organización fiscal automática",
-        "Control ingresos vs egresos",
-        "Dashboard simple financiero",
-        "Alertas fiscales y recordatorios"
+        "Facturación y timbrado CFDI 4.0",
+        "Gestión de clientes y productos",
+        "Control de gastos básico manual",
+        "Descarga XML SAT (historial)",
+        "Estados de cuenta a Excel",
+        "Bóveda fiscal estándar",
+        "Asistente IA (Generador XML/PDF)",
+        "Localizador de régimen tributario",
+        "Configuración CSD/e.firma"
       ],
       training: [
-        "Introducción al SAT en lenguaje simple",
-        "Cómo entender ingresos, gastos e impuestos"
+        "Capacitación Fiscal Básica",
+        "Uso del Asistente IA para prefacturas"
       ],
       support: [
-        "Configuración inicial guiada",
-        "Checklist mensual automatizado"
+        "Tour por la Plataforma",
+        "Configuración inicial guiada"
       ],
-      result: "Claridad total del dinero que entra y sale."
+      result: "Operación fiscal completa y profesional."
     },
     {
       id: 2,
-      name: "GESTIÓN OPERATIVA",
+      name: "OPERATIVO AVANZADO",
       price: "899",
       period: "mes",
       color: "blue",
-      target: "Para negocios con operación constante",
-      objective: "Control diario y mejora de liquidez.",
+      target: "Para negocios con mayor flujo operativo",
+      objective: "Todo Plan 1 + Automatización y Cobranza.",
       includes: [
-        "Todo lo anterior",
-        "Facturación CFDI ilimitada",
-        "Conciliación bancaria simplificada",
-        "Control de cuentas por cobrar",
-        "Recordatorios automáticos a clientes",
-        "Escaneo OCR de tickets"
+        "Facturador Pro (emisión masiva)",
+        "Control de cobranza (saldos, historial)",
+        "Control de proveedores básico",
+        "OCR (escáner de tickets)",
+        "Conciliación bancaria manual asistida"
       ],
       training: [
-        "Manejo correcto del flujo de efectivo",
-        "Control profesional de gastos"
+        "Automatización de la captura (OCR)",
+        "Gestión profesional de cobranza"
       ],
       support: [
-        "Sesión mensual grupal de asesoría",
-        "Guía de cierre mensual"
+        "Sincronización SAT avanzada",
+        "Sesión mensual grupal de asesoría"
       ],
-      result: "Cobranza más rápida y control operativo real."
+      result: "Ahorro de tiempo y control de cartera."
     },
     {
       id: 3,
-      name: "CONTROL FISCAL PROFESIONAL",
+      name: "CUMPLIMIENTO TOTAL",
       price: "1,499",
       period: "mes",
       color: "purple",
-      target: "Para empresarios que desean independencia fiscal",
-      objective: "Anticipar impuestos y evitar riesgos.",
+      target: "Para empresarios que buscan cero errores",
+      objective: "Todo Plan 2 + Auditoría y Conciliación Automática.",
       includes: [
-        "Niveles anteriores",
-        "Cálculo automático de IVA e ISR",
-        "Simulación de impuestos mensuales",
-        "Opinión de cumplimiento actualizada",
-        "Auditoría de proveedores (EFOS/EDOS)",
-        "Reportes fiscales provisionales"
+        "Conciliación bancaria automática",
+        "Auditoría preventiva con IA",
+        "Validación de proveedores (SAT)",
+        "Módulo de capacitación dinámico"
       ],
       training: [
-        "Estrategias legales de deducción",
-        "Prevención de errores fiscales"
+        "Estrategias de cumplimiento fiscal",
+        "Prevención de discrepancias SAT"
       ],
       support: [
-        "Revisión trimestral guiada",
-        "Coordinación opcional con contador"
+        "Auditoría Preventiva IA activa",
+        "Revisión trimestral guiada"
       ],
-      result: "Seguridad frente al SAT."
+      result: "Seguridad total y cumplimiento sin errores."
     },
     {
       id: 4,
-      name: "DIRECCIÓN FINANCIERA",
+      name: "ESTRATÉGICO",
       price: "2,499",
       period: "mes",
       color: "orange",
-      target: "Para empresas en crecimiento",
-      objective: "Convertir datos en estrategia.",
+      target: "Para empresas que toman decisiones con datos",
+      objective: "Todo Plan 3 + Inteligencia de Negocio y Nómina.",
       includes: [
-        "Niveles anteriores",
-        "Dashboard de rentabilidad por servicio/producto",
-        "Punto de equilibrio automático",
-        "Costeo real de nómina",
-        "Proyecciones financieras",
-        "Gestión multiempresa"
+        "Dashboard de rentabilidad (KPIs)",
+        "Análisis predictivo (flujo de caja)",
+        "Gestión de nómina inteligente",
+        "Multiempresa (hasta 3 RFC)",
+        "Sesiones estratégicas trimestrales"
       ],
       training: [
-        "Lectura financiera empresarial",
-        "Planeación fiscal anual"
+        "Análisis de estados financieros",
+        "Planeación estratégica de nómina"
       ],
       support: [
-        "Reunión estratégica trimestral",
-        "Configuración personalizada"
+        "Mensajería Directa con expertos",
+        "Consultoría estratégica trimestral"
       ],
-      result: "Decisiones empresariales basadas en datos reales."
+      result: "Crecimiento basado en datos reales."
     },
     {
       id: 5,
-      name: "CORPORATIVO AI (CFO VIRTUAL)",
+      name: "CFO TOTAL",
       price: "4,999",
       period: "mes",
       color: "red",
-      target: "El máximo nivel de control empresarial",
-      objective: "Dirección financiera inteligente 24/7.",
+      target: "Dirección financiera de alto nivel",
+      objective: "Todo Plan 4 + CFO Virtual y Soporte VIP.",
       includes: [
-        "Todo lo anterior",
-        "Asistente AI financiero",
-        "Análisis predictivo fiscal",
-        "Simulación de decisiones empresariales",
-        "Archivo fiscal digital legal (5 años)",
-        "Multiusuario con permisos",
-        "Auditoría preventiva automática"
+        "CFO Virtual (Gemini AI avanzado)",
+        "Simulaciones de inversión y ahorro",
+        "Mensajería encriptada con expertos",
+        "Soporte VIP 24/7 + Contador dedicado",
+        "Sesiones mensuales estratégicas"
       ],
       training: [
-        "Uso estratégico de IA financiera",
-        "Automatización administrativa avanzada"
+        "Optimización fiscal corporativa",
+        "Uso de IA para proyecciones financieras"
       ],
       support: [
-        "Soporte prioritario VIP",
-        "Coordinador financiero digital",
-        "Integración con despacho contable"
+        "Contador dedicado asignado",
+        "Soporte prioritario 24/7",
+        "CFO Virtual AI 24/7"
       ],
-      result: "Un CFO virtual sin costo de nómina ejecutiva."
+      result: "Dirección financiera experta permanente."
     }
   ],
   promise: {

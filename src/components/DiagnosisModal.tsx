@@ -124,7 +124,7 @@ export function DiagnosisModal({ isOpen, onClose, onSelectPackage }: { isOpen: b
         initial={{ scale: 0.9, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.9, opacity: 0, y: 20 }}
-        className="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+        className="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl max-h-[calc(100vh-2rem)] flex flex-col"
       >
         <button 
           onClick={onClose}
@@ -133,7 +133,7 @@ export function DiagnosisModal({ isOpen, onClose, onSelectPackage }: { isOpen: b
           <X className="h-5 w-5" />
         </button>
 
-        <div className="p-8 md:p-12">
+        <div className="p-8 md:p-12 overflow-y-auto flex-1">
           <AnimatePresence mode="wait">
             {step === 0 && (
               <motion.div
